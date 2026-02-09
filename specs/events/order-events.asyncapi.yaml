@@ -1,0 +1,152 @@
+asyncapi: 2.6.0
+info:
+  title: Order Events
+  version: 1.0.0
+  description: Events related to order lifecycle
+
+channels:
+  order/placed:
+    publish:
+      summary: New order placed
+      message:
+        payload:
+          type: object
+          required:
+            - event_id
+            - event_type
+            - timestamp
+            - data
+          properties:
+            event_id:
+              type: string
+              format: uuid
+            event_type:
+              type: string
+              const: order.placed
+            timestamp:
+              type: string
+              format: date-time
+            data:
+              type: object
+              required:
+                - order_id
+                - user_id
+                - items
+                - total
+              properties:
+                order_id:
+                  type: string
+                  format: uuid
+                user_id:
+                  type: string
+                  format: uuid
+                items:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      product_id:
+                        type: string
+                        format: uuid
+                      quantity:
+                        type: integer
+                      price:
+                        type: number
+                total:
+                  type: number
+
+  order/confirmed:
+    publish:
+      summary: Order confirmed
+      message:
+        payload:
+          type: object
+          required:
+            - event_id
+            - event_type
+            - timestamp
+            - data
+          properties:
+            event_id:
+              type: string
+              format: uuid
+            event_type:
+              type: string
+              const: order.confirmed
+            timestamp:
+              type: string
+              format: date-time
+            data:
+              type: object
+              required:
+                - order_id
+              properties:
+                order_id:
+                  type: string
+                  format: uuid
+
+  order/shipped:
+    publish:
+      summary: Order shipped
+      message:
+        payload:
+          type: object
+          required:
+            - event_id
+            - event_type
+            - timestamp
+            - data
+          properties:
+            event_id:
+              type: string
+              format: uuid
+            event_type:
+              type: string
+              const: order.shipped
+            timestamp:
+              type: string
+              format: date-time
+            data:
+              type: object
+              required:
+                - order_id
+                - tracking_number
+              properties:
+                order_id:
+                  type: string
+                  format: uuid
+                tracking_number:
+                  type: string
+
+  order/cancelled:
+    publish:
+      summary: Order cancelled
+      message:
+        payload:
+          type: object
+          required:
+            - event_id
+            - event_type
+            - timestamp
+            - data
+          properties:
+            event_id:
+              type: string
+              format: uuid
+            event_type:
+              type: string
+              const: order.cancelled
+            timestamp:
+              type: string
+              format: date-time
+            data:
+              type: object
+              required:
+                - order_id
+                - reason
+              properties:
+                order_id:
+                  type: string
+                  format: uuid
+                reason:
+                  type: string

@@ -1,0 +1,106 @@
+asyncapi: 2.6.0
+info:
+  title: User Events
+  version: 1.0.0
+  description: Events related to user lifecycle
+
+channels:
+  user/created:
+    publish:
+      summary: User account created
+      message:
+        payload:
+          type: object
+          required:
+            - event_id
+            - event_type
+            - timestamp
+            - data
+          properties:
+            event_id:
+              type: string
+              format: uuid
+            event_type:
+              type: string
+              const: user.created
+            timestamp:
+              type: string
+              format: date-time
+            data:
+              type: object
+              required:
+                - user_id
+                - email
+                - name
+              properties:
+                user_id:
+                  type: string
+                  format: uuid
+                email:
+                  type: string
+                  format: email
+                name:
+                  type: string
+
+  user/updated:
+    publish:
+      summary: User profile updated
+      message:
+        payload:
+          type: object
+          required:
+            - event_id
+            - event_type
+            - timestamp
+            - data
+          properties:
+            event_id:
+              type: string
+              format: uuid
+            event_type:
+              type: string
+              const: user.updated
+            timestamp:
+              type: string
+              format: date-time
+            data:
+              type: object
+              required:
+                - user_id
+                - changes
+              properties:
+                user_id:
+                  type: string
+                  format: uuid
+                changes:
+                  type: object
+
+  user/deleted:
+    publish:
+      summary: User account deleted
+      message:
+        payload:
+          type: object
+          required:
+            - event_id
+            - event_type
+            - timestamp
+            - data
+          properties:
+            event_id:
+              type: string
+              format: uuid
+            event_type:
+              type: string
+              const: user.deleted
+            timestamp:
+              type: string
+              format: date-time
+            data:
+              type: object
+              required:
+                - user_id
+              properties:
+                user_id:
+                  type: string
+                  format: uuid
